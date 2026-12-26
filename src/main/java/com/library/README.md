@@ -86,3 +86,11 @@ Razorpay integration is configured in Test Mode. Use valid test credentials thro
 B.Tech – Computer Science and Engineering
 
 KIIT, Bhubaneswar
+
+## 📸 Project Screenshots
+
+### Home Page
+![LibraryHub Home Page](libraryhub-fulldashboard.png)
+
+### Admin Dashboard
+![LibraryHub Admin Dashboard](libraryhub-dashboard.png)
