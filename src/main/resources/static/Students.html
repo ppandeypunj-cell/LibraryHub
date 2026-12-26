@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>📚 LibraryHub</h2>
+            <p>Management System</p>
+        </div>
+
+        <div class="sidebar-menu">
+
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="index.html" class="nav-link">
+                🏠 Dashboard
+            </a>
+
+            <a href="books.html" class="nav-link">
+                📚 Books
+            </a>
+
+            <a href="students.html" class="nav-link active">
+                👨‍🎓 Students
+            </a>
+
+            <a href="issue-records.html" class="nav-link">
+                📖 Issue Records
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>Library Management System</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Student Management</h2>
+                <p>Add and manage library students</p>
+            </div>
+
+            <div class="admin-profile">
+                <span>👤 Admin</span>
+            </div>
+        </header>
+
+        <main>
+
+            <h2>Student Management</h2>
+
+            <div class="card">
+                <h3>Add New Student</h3>
+
+                <form id="studentForm">
+
+                    <p>Student ID</p>
+                    <input type="number" id="studentId"
+                           placeholder="Enter Student ID" required>
+
+                    <p>Student Name</p>
+                    <input type="text" id="studentName"
+                           placeholder="Enter Student Name" required>
+
+                    <p>Email</p>
+                    <input type="email" id="studentEmail"
+                           placeholder="Enter Email" required>
+
+                    <p>Phone</p>
+                    <input type="tel" id="studentPhone"
+                           placeholder="Enter 10-digit Phone Number" required>
+
+                    <br><br>
+                    <button type="submit">Add Student</button>
+
+                </form>
+            </div>
+
+            <br><br>
+
+            <div class="card">
+                <h3>Search Student</h3>
+
+                <input type="text" id="searchStudent"
+                       placeholder="Enter Student ID or Name">
+
+                <button onclick="searchStudent()">Search</button>
+                <button onclick="showAllStudents()">Show All Students</button>
+
+            </div>
+
+            <br><br>
+
+            <h2>All Students</h2>
+
+            <table border="1" width="100%" cellpadding="12">
+
+                <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+                </thead>
+
+                <tbody id="studentTable">
+                </tbody>
+
+            </table>
+
+        </main>
+
+        <footer>
+            <p>Library Management System | Developed using Java and MySQL</p>
+        </footer>
+
+    </div>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

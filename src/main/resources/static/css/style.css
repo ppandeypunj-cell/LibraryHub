@@ -1,0 +1,896 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* APP LAYOUT */
+.app-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 250px;
+    background: #111827;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px;
+    flex-shrink: 0;
+}
+
+.brand {
+    padding: 5px 10px 35px;
+    border-bottom: 1px solid #334155;
+}
+
+.brand h2 {
+    font-size: 23px;
+    margin-bottom: 7px;
+}
+
+.brand p {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.sidebar-menu {
+    padding-top: 30px;
+}
+
+.menu-heading {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    padding: 0 12px 15px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: #cbd5e1;
+    text-decoration: none;
+    padding: 14px 13px;
+    margin-bottom: 9px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-link span {
+    font-size: 18px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: #2563eb;
+    color: white;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    padding: 20px 10px 5px;
+    border-top: 1px solid #334155;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 2;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+/* TOP HEADER */
+.topbar {
+    background: white;
+    padding: 22px 35px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.topbar h2 {
+    font-size: 23px;
+    color: #0f172a;
+}
+
+.topbar p {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 5px;
+}
+
+.admin-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-profile strong,
+.admin-profile small {
+    display: block;
+}
+
+.admin-profile strong {
+    font-size: 13px;
+}
+
+.admin-profile small {
+    color: #64748b;
+    margin-top: 4px;
+    font-size: 11px;
+}
+
+.profile-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #2563eb;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+/* PAGE */
+main {
+    padding: 35px;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.welcome-section {
+    margin-bottom: 27px;
+}
+
+.welcome-section h2 {
+    color: #0f172a;
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.welcome-section p,
+.quick-section > p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* DASHBOARD CARDS */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 24px 21px;
+    border-radius: 13px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+    cursor: pointer;
+    transition: 0.3s ease;
+    border-top: 4px solid #2563eb;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(15, 23, 42, 0.10);
+}
+
+.books-card {
+    border-top-color: #2563eb;
+}
+
+.students-card {
+    border-top-color: #8b5cf6;
+}
+
+.issued-card {
+    border-top-color: #f59e0b;
+}
+
+.returned-card {
+    border-top-color: #10b981;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.card-icon {
+    font-size: 25px;
+    background: #eff6ff;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.card-label {
+    font-size: 9px;
+    font-weight: bold;
+    color: #94a3b8;
+    letter-spacing: 0.8px;
+    text-align: right;
+}
+
+.card > h2 {
+    font-size: 34px;
+    color: #0f172a;
+    margin-bottom: 7px;
+}
+
+.card > h3 {
+    font-size: 15px;
+    color: #334155;
+    margin-bottom: 8px;
+}
+
+.card > p {
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+/* QUICK ACCESS */
+.quick-section {
+    margin-top: 42px;
+}
+
+.quick-section > h2 {
+    font-size: 21px;
+    margin-bottom: 8px;
+    color: #0f172a;
+}
+
+.quick-section > p {
+    margin-bottom: 20px;
+}
+
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.quick-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.quick-card:hover {
+    transform: translateY(-4px);
+    border-color: #93c5fd;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.07);
+}
+
+.quick-card > span {
+    font-size: 27px;
+}
+
+.quick-card h3 {
+    color: #1e293b;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.quick-card p {
+    color: #64748b;
+    font-size: 11px;
+}
+
+/* FOOTER */
+footer {
+    padding: 22px 30px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 30px;
+}
+
+/* OTHER PAGES - SHARED ELEMENTS */
+form {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+    margin-bottom: 25px;
+}
+
+input {
+    padding: 11px 13px;
+    margin: 8px 5px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.10);
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 5px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+th {
+    background: #1e3a5f;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .dashboard {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .quick-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    main {
+        padding: 22px;
+    }
+
+    .topbar {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .app-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .brand {
+        padding-bottom: 15px;
+    }
+
+    .sidebar-menu {
+        padding-top: 15px;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+
+    .dashboard,
+    .quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        gap: 15px;
+        flex-direction: column;
+    }
+
+    main {
+        padding: 18px;
+    }
+}
+/* DASHBOARD COLOR ENHANCEMENTS */
+
+/* Dashboard Statistics */
+.books-card {
+    background: linear-gradient(135deg, #eff6ff, #ffffff);
+}
+
+.students-card {
+    background: linear-gradient(135deg, #f5f3ff, #ffffff);
+}
+
+.issued-card {
+    background: linear-gradient(135deg, #fffbeb, #ffffff);
+}
+
+.returned-card {
+    background: linear-gradient(135deg, #ecfdf5, #ffffff);
+}
+
+/* Quick Access Cards */
+.quick-card:nth-child(1) {
+    background: #eff6ff;
+}
+
+.quick-card:nth-child(2) {
+    background: #f5f3ff;
+}
+
+.quick-card:nth-child(3) {
+    background: #ecfdf5;
+}
+
+.quick-card:nth-child(4) {
+    background: #fff7ed;
+}
+
+.quick-card:nth-child(5) {
+    background: #fdf2f8;
+}
+
+/* Subscription Plans */
+.quick-section:nth-of-type(2) .quick-card {
+    background: linear-gradient(135deg, #ede9fe, #ffffff);
+    border-left: 4px solid #8b5cf6;
+}
+
+/* Recent Payments Table */
+#recentPaymentsTable tr:nth-child(odd) {
+    background: #eff6ff;
+}
+
+#recentPaymentsTable tr:nth-child(even) {
+    background: #ffffff;
+}
+
+#recentPaymentsTable tr:hover td {
+    background: #dbeafe;
+}
+
+#recentPaymentsTable td:last-child {
+    color: #047857;
+    font-weight: bold;
+}
+/* QUICK ACCESS - MODERN TILE DESIGN */
+
+.quick-access-panel {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 18px;
+    border: 1px solid #dbeafe;
+    box-shadow: 0 8px 25px rgba(37, 99, 235, 0.06);
+}
+
+.quick-access-panel > h2 {
+    color: #1d4ed8;
+    font-size: 22px;
+}
+
+.quick-access-panel .quick-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.quick-access-panel .quick-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 22px;
+    min-height: 100px;
+}
+
+.quick-access-panel .quick-card:hover {
+    background: #eff6ff;
+    border-color: #60a5fa;
+    transform: translateY(-5px);
+}
+
+.quick-access-panel .quick-card > span {
+    background: #dbeafe;
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+/* SUBSCRIPTION PLANS - PRICING DESIGN */
+
+.subscription-panel {
+    background: linear-gradient(135deg, #f5f3ff, #eef2ff);
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #ddd6fe;
+    box-shadow: 0 8px 25px rgba(109, 40, 217, 0.07);
+}
+
+.subscription-panel > h2 {
+    color: #6d28d9;
+    font-size: 23px;
+}
+
+.subscription-panel .quick-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.subscription-panel .quick-card {
+    background: #ffffff;
+    border: 1px solid #ddd6fe;
+    border-radius: 16px;
+    padding: 24px 18px;
+    min-height: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    box-shadow: 0 5px 15px rgba(109, 40, 217, 0.06);
+}
+
+.subscription-panel .quick-card:hover {
+    transform: translateY(-6px);
+    border-color: #8b5cf6;
+    box-shadow: 0 12px 24px rgba(109, 40, 217, 0.12);
+}
+
+.subscription-panel .quick-card > span {
+    background: #ede9fe;
+    padding: 10px;
+    border-radius: 12px;
+}
+
+.subscription-panel .quick-card h2 {
+    color: #6d28d9;
+    font-size: 26px;
+    margin-top: 8px;
+}
+
+.subscription-panel .quick-card h3 {
+    color: #312e81;
+    font-size: 15px;
+}
+/* RECENT PAYMENTS - TRANSACTION DESIGN */
+
+.recent-payments-panel {
+    background: #f0f9ff;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #bae6fd;
+    box-shadow: 0 8px 25px rgba(3, 105, 161, 0.07);
+}
+
+.recent-payments-panel > h2 {
+    color: #0369a1;
+    font-size: 23px;
+}
+
+.recent-payments-panel .table-container {
+    overflow-x: auto;
+    border-radius: 14px;
+    background: white;
+    padding: 5px;
+}
+
+.recent-payments-panel table {
+    margin-top: 10px;
+    min-width: 650px;
+    border-radius: 12px;
+    box-shadow: none;
+}
+
+.recent-payments-panel th {
+    background: #075985;
+    padding: 16px;
+}
+
+.recent-payments-panel td {
+    padding: 15px 16px;
+    font-size: 13px;
+}
+
+.recent-payments-panel tbody tr:nth-child(even) {
+    background: #f0f9ff;
+}
+
+.recent-payments-panel tbody tr:hover td {
+    background: #e0f2fe;
+}
+
+.recent-payments-panel td:last-child {
+    color: #047857;
+    font-weight: bold;
+}
+/* DASHBOARD SECTION RESPONSIVENESS */
+
+@media (max-width: 1100px) {
+
+    .subscription-panel .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .quick-access-panel .quick-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .quick-access-panel,
+    .subscription-panel,
+    .recent-payments-panel {
+        padding: 18px;
+        border-radius: 14px;
+    }
+
+    .quick-access-panel .quick-grid,
+    .subscription-panel .quick-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .subscription-panel .quick-card {
+        min-height: auto;
+    }
+
+    .recent-payments-panel .table-container {
+        overflow-x: auto;
+    }
+}
+/* RECENT ACTIVITIES - TIMELINE STYLE */
+.recent-activities-panel {
+    background: #fff7ed;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #fed7aa;
+    box-shadow: 0 8px 25px rgba(194, 65, 12, 0.06);
+}
+
+.recent-activities-panel > h2 {
+    color: #c2410c;
+    font-size: 23px;
+}
+
+#recentActivitiesList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: white;
+    border: 1px solid #ffedd5;
+    border-radius: 13px;
+    padding: 16px 18px;
+    transition: 0.2s;
+}
+
+.activity-item:hover {
+    transform: translateX(4px);
+    border-color: #fdba74;
+    box-shadow: 0 5px 14px rgba(194, 65, 12, 0.07);
+}
+
+.activity-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #ffedd5;
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.activity-details {
+    flex: 1;
+}
+
+.activity-details h3 {
+    color: #1e293b;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.activity-details p {
+    color: #64748b;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.activity-details small {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.activity-amount {
+    color: #047857;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .recent-activities-panel {
+        padding: 18px;
+    }
+
+    .activity-item {
+        padding: 13px;
+        gap: 10px;
+    }
+}
+
+/* =====================================
+   LIBRARYHUB DASHBOARD - FINAL POLISH
+===================================== */
+
+/* Dashboard financial cards */
+.dashboard > .card:nth-child(5) {
+    background: linear-gradient(135deg, #fff7ed, #ffffff);
+    border-top-color: #f97316;
+}
+
+.dashboard > .card:nth-child(6) {
+    background: linear-gradient(135deg, #ecfdf5, #ffffff);
+    border-top-color: #10b981;
+}
+
+.dashboard > .card:nth-child(7) {
+    background: linear-gradient(135deg, #f0f9ff, #ffffff);
+    border-top-color: #0ea5e9;
+}
+
+.dashboard > .card:nth-child(8) {
+    background: linear-gradient(135deg, #fdf4ff, #ffffff);
+    border-top-color: #c026d3;
+}
+
+/* Better dashboard card typography */
+.dashboard > .card > h2 {
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.dashboard > .card > h3 {
+    font-weight: 600;
+}
+
+/* Consistent section spacing */
+.quick-section {
+    margin-top: 38px;
+}
+
+/* Modern section headings */
+.quick-section > h2 {
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* Sidebar improvements */
+.nav-link {
+    font-weight: 500;
+}
+
+.nav-link:hover {
+    transform: translateX(3px);
+}
+
+/* Dashboard panels */
+.quick-access-panel,
+.subscription-panel,
+.recent-payments-panel,
+.recent-activities-panel {
+    transition: box-shadow 0.25s ease;
+}
+
+.quick-access-panel:hover,
+.subscription-panel:hover,
+.recent-payments-panel:hover,
+.recent-activities-panel:hover {
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* Table improvements */
+.recent-payments-panel th {
+    white-space: nowrap;
+}
+
+.recent-payments-panel td {
+    vertical-align: middle;
+}
+
+/* Keyboard accessibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid #60a5fa;
+    outline-offset: 3px;
+}
+
+/* Responsive improvements */
+@media (max-width: 900px) {
+    .topbar {
+        gap: 15px;
+    }
+
+    .dashboard {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    .topbar h2 {
+        font-size: 21px;
+    }
+
+    .welcome-section h2 {
+        font-size: 22px;
+    }
+
+    .dashboard > .card {
+        padding: 20px;
+    }
+
+    .card > h2 {
+        font-size: 30px;
+    }
+
+    .activity-item {
+        flex-wrap: wrap;
+    }
+
+    footer {
+        padding: 18px;
+        line-height: 1.7;
+    }
+}

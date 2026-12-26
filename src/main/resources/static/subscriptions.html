@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subscription Management</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="brand">
+      <h2>📚 LibraryHub</h2>
+      <p>Management System</p>
+    </div>
+
+    <div class="sidebar-menu">
+
+      <p class="menu-heading">MAIN MENU</p>
+
+      <a href="index.html" class="nav-link">
+        🏠 Dashboard
+      </a>
+
+      <a href="books.html" class="nav-link">
+        📚 Books
+      </a>
+
+      <a href="students.html" class="nav-link">
+        👨‍🎓 Students
+      </a>
+
+      <a href="issue-records.html" class="nav-link">
+        📖 Issue Records
+      </a>
+
+      <a href="subscriptions.html" class="nav-link active">
+        📅 Subscription Management
+      </a>
+
+      <a href="fine-payment-history.html" class="nav-link">
+        💰 Fine Payment History
+      </a>
+
+      <a href="subscription-payment-history.html" class="nav-link">
+        💳 Subscription Payment History
+      </a>
+
+    </div>
+
+    <div class="sidebar-bottom">
+      <p>Library Management System</p>
+    </div>
+
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <header class="topbar">
+
+      <div>
+        <h2>Subscription Management</h2>
+        <p>Add and manage student subscriptions</p>
+      </div>
+
+      <div class="admin-profile">
+        <span>👤 Admin</span>
+      </div>
+
+    </header>
+
+    <main>
+
+      <h2>Subscription Management</h2>
+
+      <!-- Add Subscription -->
+      <div class="card">
+
+        <h3>Add New Subscription</h3>
+
+        <form id="subscriptionForm">
+
+          <p>Student ID</p>
+
+          <input type="number"
+                 id="studentId"
+                 placeholder="Enter Student ID"
+                 required>
+
+          <p>Select Subscription Plan</p>
+
+          <select id="planName" required>
+
+            <option value="">Choose Plan</option>
+
+            <option value="1 MONTH">
+              1 Month - ₹100
+            </option>
+
+            <option value="3 MONTHS">
+              3 Months - ₹250
+            </option>
+
+            <option value="6 MONTHS">
+              6 Months - ₹450
+            </option>
+
+            <option value="12 MONTHS">
+              12 Months - ₹800
+            </option>
+
+          </select>
+
+          <br><br>
+
+          <button type="submit">
+            Add Subscription
+          </button>
+
+        </form>
+
+        <p id="subscriptionMessage"></p>
+
+      </div>
+
+      <br><br>
+
+      <!-- All Subscriptions -->
+      <div class="card">
+
+        <h3>All Subscriptions</h3>
+
+        <button onclick="loadSubscriptions()">
+          Show All Subscriptions
+        </button>
+
+        <br><br>
+
+        <div class="table-container">
+
+          <table>
+
+            <thead>
+            <tr>
+              <th>Subscription ID</th>
+              <th>Student ID</th>
+              <th>Student Name</th>
+              <th>Plan</th>
+              <th>Amount</th>
+              <th>Start Date</th>
+              <th>End Date</th>
+              <th>Payment Status</th>
+              <th>Payment Date</th>
+              <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody id="subscriptionTable">
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </main>
+
+    <footer>
+      <p>Library Management System | Developed using Java and MySQL</p>
+    </footer>
+
+  </div>
+
+</div>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

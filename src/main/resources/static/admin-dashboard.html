@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management System</title>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>📚 LibraryHub</h2>
+            <p>Management System</p>
+        </div>
+
+        <div class="sidebar-menu">
+            <p class="menu-heading">MAIN MENU</p>
+
+            <a href="admin-dashboard.html" class="nav-link active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <a href="books.html" class="nav-link">
+                <span>📖</span> Books
+            </a>
+
+            <a href="students.html" class="nav-link">
+                <span>👨‍🎓</span> Students
+            </a>
+
+            <a href="issue-records.html" class="nav-link">
+                <span>📋</span> Issue Records
+            </a>
+            <a href="subscriptions.html" class="nav-link">
+                <span>📅</span> Subscription Management
+            </a>
+            <a href="fine-payment-history.html" class="nav-link">
+                <span>💰</span> Fine Payment History
+            </a>
+            <a href="subscription-payment-history.html" class="nav-link">
+                <span>💳</span> Subscription Payment History
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <p>Library Management System</p>
+            <small>Version 1.0</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Welcome back! Here's your library overview.</p>
+            </div>
+
+            <div class="admin-profile">
+                <div class="profile-icon">A</div>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Library Admin</small>
+                </div>
+            </div>
+            <form id="logoutForm" action="/logout" method="POST" style="margin-left: 20px;">
+                <button type="submit"
+                        style="padding: 10px 18px;
+                   background: #dc3545;
+                   color: white;
+                   border: none;
+                   border-radius: 8px;
+                   cursor: pointer;
+                   font-weight: bold;">
+                    Logout ↪
+                </button>
+            </form>
+        </header>
+
+        <main>
+
+            <div class="welcome-section">
+                <div>
+                    <h2>Library Overview</h2>
+                    <p>Monitor and manage your library activities.</p>
+                </div>
+            </div>
+
+            <!-- STATISTICS CARDS -->
+            <div class="dashboard">
+
+                <div class="card books-card"
+                     onclick="window.location.href='books.html'">
+
+                    <div class="card-top">
+                        <div class="card-icon">📚</div>
+                        <span class="card-label">BOOK COLLECTION</span>
+                    </div>
+
+                    <h2 id="totalBooks">0</h2>
+                    <h3>Total Books</h3>
+                    <p>Manage your book collection</p>
+                </div>
+
+                <div class="card students-card"
+                     onclick="window.location.href='students.html'">
+
+                    <div class="card-top">
+                        <div class="card-icon">🎓</div>
+                        <span class="card-label">REGISTERED USERS</span>
+                    </div>
+
+                    <h2 id="totalStudents">0</h2>
+                    <h3>Total Students</h3>
+                    <p>Manage registered students</p>
+                </div>
+
+                <div class="card issued-card"
+                     onclick="window.location.href='issue-records.html'">
+
+                    <div class="card-top">
+                        <div class="card-icon">📤</div>
+                        <span class="card-label">ACTIVE RECORDS</span>
+                    </div>
+
+                    <h2 id="issuedBooks">0</h2>
+                    <h3>Issued Books</h3>
+                    <p>Track currently issued books</p>
+                </div>
+
+                <div class="card returned-card"
+                     onclick="window.location.href='issue-records.html'">
+
+                    <div class="card-top">
+                        <div class="card-icon">📥</div>
+                        <span class="card-label">COMPLETED RECORDS</span>
+                    </div>
+
+                    <h2 id="returnedBooks">0</h2>
+                    <h3>Returned Books</h3>
+                    <p>Track returned books</p>
+                </div>
+                <!-- FINANCIAL STATISTICS -->
+
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-icon">💰</div>
+                        <span class="card-label">PENDING PAYMENTS</span>
+                    </div>
+                    <h2 id="pendingFine">₹0</h2>
+                    <h3>Pending Fine</h3>
+                    <p>Total unpaid fines</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-icon">💵</div>
+                        <span class="card-label">FINE COLLECTION</span>
+                    </div>
+                    <h2 id="fineCollected">₹0</h2>
+                    <h3>Fine Collected</h3>
+                    <p>Total fine payments received</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-icon">📅</div>
+                        <span class="card-label">ACTIVE PLANS</span>
+                    </div>
+                    <h2 id="activeSubscriptions">0</h2>
+                    <h3>Active Subscriptions</h3>
+                    <p>Currently valid subscriptions</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-top">
+                        <div class="card-icon">📈</div>
+                        <span class="card-label">SUBSCRIPTION INCOME</span>
+                    </div>
+                    <h2 id="subscriptionRevenue">₹0</h2>
+                    <h3>Subscription Revenue</h3>
+                    <p>Total subscription payments received</p>
+                </div>
+
+            </div>
+
+            <!-- QUICK ACCESS -->
+            <section class="quick-section quick-access-panel">
+                <h2>Quick Access</h2>
+                <p>Manage your library easily using these shortcuts.</p>
+
+                <div class="quick-grid">
+
+                    <a href="books.html" class="quick-card">
+                        <span>📚</span>
+                        <div>
+                            <h3>Manage Books</h3>
+                            <p>Add, update and search books</p>
+                        </div>
+                    </a>
+
+                    <a href="students.html" class="quick-card">
+                        <span>🎓</span>
+                        <div>
+                            <h3>Manage Students</h3>
+                            <p>View and manage students</p>
+                        </div>
+                    </a>
+
+                    <a href="issue-records.html" class="quick-card">
+                        <span>📋</span>
+                        <div>
+                            <h3>Issue Records</h3>
+                            <p>Issue and return books</p>
+                        </div>
+                    </a>
+                    <a href="fine-payment-history.html" class="quick-card">
+                        <span>💰</span>
+                        <div>
+                            <h3>Fine Payment History</h3>
+                            <p>View all fine payments</p>
+                        </div>
+                    </a>
+                    <a href="subscription-payment-history.html" class="quick-card">
+                        <span>💳</span>
+                        <div>
+                            <h3>Subscription Payment History</h3>
+                            <p>View all subscription payments</p>
+                        </div>
+                    </a>
+                    <a href="subscriptions.html" class="quick-card">
+                        <span>📅</span>
+                        <div>
+                            <h3>Subscription Management</h3>
+                            <p>Add and manage student subscriptions</p>
+                        </div>
+                    </a>
+
+                </div>
+            </section>
+            <!-- SUBSCRIPTION PLANS -->
+            <section class="quick-section subscription-panel">
+                <h2>📅 Library Subscription Plans</h2>
+                <p>Choose a membership plan according to your needs.</p>
+
+                <div class="quick-grid">
+
+                    <div class="quick-card">
+                        <span>🥉</span>
+                        <div>
+                            <h3>1 Month Plan</h3>
+                            <h2>₹100</h2>
+                            <p>Basic Library Membership</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-card">
+                        <span>🥈</span>
+                        <div>
+                            <h3>3 Months Plan</h3>
+                            <h2>₹250</h2>
+                            <p>Quarterly Membership</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-card">
+                        <span>🥇</span>
+                        <div>
+                            <h3>6 Months Plan</h3>
+                            <h2>₹450</h2>
+                            <p>Half-Yearly Membership</p>
+                        </div>
+                    </div>
+
+                    <div class="quick-card">
+                        <span>🏆</span>
+                        <div>
+                            <h3>12 Months Plan</h3>
+                            <h2>₹800</h2>
+                            <p>Annual Membership</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+            <!-- RECENT PAYMENTS -->
+            <section class="quick-section recent-payments-panel">
+
+                <h2>💳 Recent Payments</h2>
+                <p>Latest fine and subscription payment transactions.</p>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Student ID</th>
+                            <th>Payment Type</th>
+                            <th>Amount</th>
+                            <th>Payment Date</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+
+                        <tbody id="recentPaymentsTable">
+                        <tr>
+                            <td colspan="6">Loading payments...</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+            <!-- RECENT ACTIVITIES -->
+            <section class="quick-section recent-activities-panel">
+
+                <h2>🕒 Recent Activities</h2>
+                <p>Track the latest library operations and transactions.</p>
+
+                <div id="recentActivitiesList">
+                    <p>Loading activities...</p>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            <p>© 2026 Library Management System | Developed using Java, Spring Boot and MySQL</p>
+        </footer>
+
+    </div>
+
+</div>
+
+<script src="js/script.js"></script>
+
+<!-- LOGOUT CSRF HANDLING -->
+<script>
+    document.getElementById("logoutForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            function getCsrfToken() {
+                const cookie = document.cookie
+                    .split("; ")
+                    .find(row => row.startsWith("XSRF-TOKEN="));
+
+                return cookie
+                    ? decodeURIComponent(cookie.split("=")[1])
+                    : null;
+            }
+
+            try {
+                const token = getCsrfToken();
+
+                if (!token) {
+                    alert("Security token unavailable. Please refresh the page.");
+                    return;
+                }
+
+                const response = await fetch("/logout", {
+                    method: "POST",
+                    credentials: "same-origin",
+                    headers: {
+                        "X-XSRF-TOKEN": token
+                    }
+                });
+
+                window.location.assign(response.url);
+
+            } catch (error) {
+                console.error("Logout error:", error);
+                alert("Unable to logout. Please try again.");
+            }
+        });
+</script>
+</body>
+</html>
